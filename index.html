@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoHighLevel CSV Import Cleaner — Free Contact List Cleaner &amp; Dedupe Tool</title>
+<meta name="description" content="Free tool to clean a messy contact CSV before GoHighLevel import: dedupe by email or phone, normalise emails and phone numbers, rename headers to GoHighLevel contact fields, preserve opt-outs. Runs entirely in your browser — no uploads.">
+<!-- TODO Abdullahi: replace https://example.com/ with the real domain in canonical, OpenGraph, JSON-LD, robots.txt and sitemap.xml before launch -->
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GoHighLevel CSV Import Cleaner — free, private, in-browser">
+<meta property="og:description" content="Dedupe and clean a contact list before GoHighLevel import. Email/phone normalisation, header mapping, opt-outs preserved. Nothing is uploaded.">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GoHighLevel CSV Import Cleaner — free, private, in-browser">
+<meta name="twitter:description" content="Clean a messy contact CSV before import: dedupe, fix emails/phones, map headers to GoHighLevel fields. No uploads.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSV Import Cleaner","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://example.com/","description":"Free in-browser tool that cleans contact CSV files before GoHighLevel import: cross-key dedupe, email and phone normalisation, header mapping to GoHighLevel contact fields, opt-out preservation, optional PII scrub. Files are processed locally and never uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#eef0f4;--muted:#9aa3b2;--accent:#e02b45;--accent2:#ff5c73;--ok:#2fbf71}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  main{max-width:960px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  h1{font-size:2.1rem;margin:0 0 .4rem;letter-spacing:-.02em}
+  h1 .dot{color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 1.6rem;max-width:44rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem}
+  #drop{border:2px dashed var(--line);border-radius:12px;padding:1.6rem;text-align:center;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s}
+  #drop.over{border-color:var(--accent);background:#1d1418;color:var(--text)}
+  #drop strong{color:var(--text)}
+  textarea{width:100%;min-height:150px;margin-top:1rem;background:#10131a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;resize:vertical}
+  .row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1rem}
+  label.check{display:flex;gap:.45rem;align-items:center;background:#10131a;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;cursor:pointer;font-size:.92rem}
+  label.check input{accent-color:var(--accent);width:1rem;height:1rem}
+  button{border:0;border-radius:999px;padding:.65rem 1.4rem;font-size:.95rem;font-weight:600;cursor:pointer}
+  #clean{background:var(--accent);color:#fff}
+  #clean:hover{background:var(--accent2)}
+  #clean:disabled{opacity:.45;cursor:wait}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .ghost:hover{border-color:var(--muted)}
+  #download{background:var(--ok);color:#06280f;display:none}
+  .stats{display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.8rem;margin-bottom:1.25rem}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem;text-align:center}
+  .stat b{display:block;font-size:1.5rem}
+  .stat span{color:var(--muted);font-size:.8rem}
+  .stat.warn b{color:var(--accent2)}
+  table{border-collapse:collapse;width:100%;font-size:.85rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  th{background:#10131a}
+  .note{color:var(--muted);font-size:.88rem}
+  .note strong{color:var(--text)}
+  #status{color:var(--muted);font-size:.9rem}
+  footer{color:var(--muted);font-size:.85rem;margin-top:2rem}
+  section{margin-top:2.2rem}
+  h2{font-size:1.35rem;margin:0 0 .7rem;letter-spacing:-.01em}
+  h3{font-size:1.02rem;margin:1.1rem 0 .3rem}
+  section p,section li{color:var(--muted)}
+  section p strong,section li strong{color:var(--text)}
+  ol.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;padding:0;list-style:none;counter-reset:step}
+  ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+  ol.steps li::before{counter-increment:step;content:counter(step);display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;width:1.6rem;height:1.6rem;line-height:1.6rem;text-align:center;margin-bottom:.5rem}
+  .faq dt{font-weight:600;margin-top:1rem}
+  .faq dd{color:var(--muted);margin:.25rem 0 0}
+  .pro{border:1px dashed var(--accent);border-radius:14px;padding:1.25rem;background:#1a1216}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<main>
+  <h1>CSV Import Cleaner<span class="dot">.</span></h1>
+  <p class="sub">Messy contact list in, clean import-ready CSV out. Dedupe, fix emails
+  and phone numbers, drop empty rows, and rename headers to GoHighLevel contact
+  fields — in seconds, right in your browser.</p>
+
+  <div class="card">
+    <div id="drop"><strong>Drop a CSV file here</strong> or click to choose one<br>
+      <span class="note">Comma, semicolon and tab files all work. Nothing is uploaded.</span></div>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+    <textarea id="input" placeholder="…or paste CSV text here"></textarea>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="ghl" checked> GoHighLevel preset (rename headers)</label>
+      <label class="check"><input type="checkbox" id="scrub"> PII scrub (mask emails &amp; phones)</label>
+    </div>
+    <div class="row">
+      <button id="clean" disabled>Loading engine…</button>
+      <button id="sample" class="ghost" type="button">Try sample data</button>
+      <button id="download" type="button">Download cleaned CSV</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card" id="previewCard" style="display:none">
+    <strong>Preview</strong> <span class="note" id="previewNote"></span>
+    <div id="preview" style="margin-top:.8rem"></div>
+  </div>
+
+  <div class="card">
+    <p class="note"><strong>Private by design.</strong> Your file is processed entirely
+    on this device by a small WebAssembly module (~30&nbsp;KB gzipped). No uploads, no
+    server, no account — close the tab and the data is gone. That matters when the
+    list belongs to a client.</p>
+    <p class="note"><strong>Honest limits.</strong> First row is treated as the header.
+    Rows are padded/truncated to the header width. Phone extensions are dropped.
+    Invalid emails are flagged in the stats but kept, so you decide. UTF-8 files only.
+    Very large files (100k+ rows) may take a few seconds.</p>
+  </div>
+
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Drop or paste your CSV.</strong><br>Comma, semicolon and tab files are auto-detected. The first row should be your headers.</li>
+      <li><strong>Pick your options.</strong><br>GoHighLevel preset renames headers to GHL contact fields. PII scrub masks emails and phones for safe sharing.</li>
+      <li><strong>Check stats, download, import.</strong><br>Preview the first rows, download the cleaned CSV, and import it into GoHighLevel or WordPress.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What it fixes</h2>
+    <ul>
+      <li><strong>Duplicates, including the sneaky ones</strong> — cross-key dedupe indexes every kept contact by both email and phone, so a duplicate row with no email but the same phone still gets caught.</li>
+      <li><strong>Messy emails and phones</strong> — emails trimmed and lowercased, invalid ones counted and flagged; phones stripped of spaces, dashes and brackets, <code>00</code> converted to <code>+</code>, ready for E.164-style import.</li>
+      <li><strong>Header mapping for GoHighLevel</strong> — <code>fname</code>, <code>contact_first_name</code>, <code>E-mail Address</code>, <code>mobile</code>, <code>zip</code> become First Name, Email, Phone, Postal Code and the rest of the standard GHL contact fields.</li>
+      <li><strong>Opt-outs are never lost</strong> — if any duplicate of a contact has <code>opted_out</code>, <code>dnd</code> or <code>do_not_contact</code> set to yes, the kept record carries the opt-out. Cleaning a list should never resurrect someone who said no.</li>
+      <li><strong>Empty rows and stray whitespace</strong> — dropped and trimmed, quoted fields and embedded commas handled properly.</li>
+      <li><strong>PII scrub mode</strong> — mask emails (<code>a***@example.com</code>) and phones (<code>***30</code>) when sharing samples or screenshots with clients.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <p>Your file is processed entirely on your device by a small WebAssembly module
+    (~30&nbsp;KB gzipped). There is no upload, no server processing, no account and no
+    tracking of your data — close the tab and the list is gone. That matters when the
+    contact list belongs to a client.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <dl class="faq">
+      <dt>Is my client's data uploaded anywhere?</dt>
+      <dd>No. Everything runs in your browser. The page only downloads the tool itself; your CSV never leaves your machine.</dd>
+      <dt>What file formats work?</dt>
+      <dd>CSV and TSV (comma, semicolon or tab — auto-detected), UTF-8, with a header row first. Excel files: export to CSV first.</dd>
+      <dt>Does it delete invalid emails?</dt>
+      <dd>No. Invalid emails are counted in the stats and kept in the output, so you decide what to do with them. Validation is structural only — there are no deliverability or SMTP checks, because those would need a server and break the privacy promise.</dd>
+      <dt>Will it guess country codes for phone numbers?</dt>
+      <dd>No. Numbers already carrying a country code (<code>+234…</code>, <code>+44…</code>, or <code>00…</code>) are normalised, but national-format numbers are left as digits — the tool won't invent a country. Phone extensions are dropped.</dd>
+      <dt>Can dedupe remove the wrong person?</dt>
+      <dd>Possibly, in one known case: cross-key dedupe treats a shared phone as the same contact, so two different people on one switchboard or role number will merge into one. Check the "dupes removed" count against what you expect before importing.</dd>
+      <dt>Does it work for WordPress or other CRMs?</dt>
+      <dd>Yes — the generic clean (dedupe, normalise, trim) works for any importer. The header preset currently targets GoHighLevel contact fields.</dd>
+    </dl>
+  </section>
+
+  <section class="pro">
+    <h2>Pro bundle — coming soon</h2>
+    <p>The cleaner above is free and stays free. A paid pro bundle is planned
+    (not available yet) with candidates including:</p>
+    <ul>
+      <li>Bulk cleaning of multiple files at once</li>
+      <li>Saved column-mapping presets</li>
+      <li>WordPress / WooCommerce import presets</li>
+      <li>Priority updates as import formats change</li>
+    </ul>
+    <!-- TODO Abdullahi: replace PRO_BUNDLE_URL with the Gumroad listing URL when the pro bundle exists -->
+    <p><a href="PRO_BUNDLE_URL">Pro bundle — coming soon</a> (link placeholder until launch).</p>
+  </section>
+
+  <footer>Built for agency import days: clean it here, import it into GoHighLevel or WordPress, done.</footer>
+</main>
+
+<script>
+let e = null, cleanedText = "";
+const $ = id => document.getElementById(id);
+
+async function load() {
+  try {
+    const r = await fetch("tool.wasm");
+    const { instance } = await WebAssembly.instantiate(await r.arrayBuffer(), {});
+    e = instance.exports;
+    if (e.__wasm_call_ctors) e.__wasm_call_ctors();
+    $("clean").disabled = false;
+    $("clean").textContent = "Clean CSV";
+  } catch (err) {
+    $("status").textContent = "Could not load tool.wasm — serve this folder over http (e.g. python3 -m http.server), not file://.";
+  }
+}
+
+function clean(text, mode) {
+  const input = new TextEncoder().encode(text);
+  const inPtr = e.blood_alloc(Math.max(input.length, 1), 1) >>> 0;
+  new Uint8Array(e.memory.buffer, inPtr, input.length).set(input);
+  const statsPtr = e.blood_alloc(28, 4) >>> 0;
+  let cap = Math.max(input.length * 2, 4096);
+  let outPtr = e.blood_alloc(cap, 1) >>> 0;
+  let n = e.clean_csv(inPtr, input.length, mode, outPtr, cap, statsPtr, 7);
+  if (n < 0) {
+    e.blood_free(outPtr, cap);
+    cap = -n;
+    outPtr = e.blood_alloc(cap, 1) >>> 0;
+    n = e.clean_csv(inPtr, input.length, mode, outPtr, cap, statsPtr, 7);
+  }
+  const out = n >= 0 ? new TextDecoder().decode(new Uint8Array(e.memory.buffer, outPtr, n)) : "";
+  const stats = Array.from(new Uint32Array(e.memory.buffer, statsPtr, 7));
+  e.blood_free(inPtr, Math.max(input.length, 1));
+  e.blood_free(outPtr, cap);
+  e.blood_free(statsPtr, 28);
+  return { out, stats };
+}
+
+// Minimal CSV reader for the preview table only.
+function parsePreview(text, maxRows) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length && rows.length <= maxRows; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"' && field === "") q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else if (c !== "\r") field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function run() {
+  const text = $("input").value;
+  if (!text.trim()) { $("status").textContent = "Paste or drop a CSV first — or try the sample data."; return; }
+  const mode = ($("ghl").checked ? 1 : 0) + ($("scrub").checked ? 2 : 0);
+  const t0 = performance.now();
+  const { out, stats } = clean(text, mode);
+  const ms = Math.max(1, Math.round(performance.now() - t0));
+  cleanedText = out;
+  const labels = ["rows in", "rows out", "dupes removed", "emails fixed", "phones fixed", "empty dropped", "invalid emails"];
+  $("stats").style.display = "grid";
+  $("stats").innerHTML = stats.map((v, i) =>
+    `<div class="stat${i === 6 && v > 0 ? " warn" : ""}"><b>${v.toLocaleString()}</b><span>${labels[i]}</span></div>`).join("");
+  const rows = parsePreview(out, 20);
+  $("previewCard").style.display = "block";
+  $("previewNote").textContent = stats[1] > 20 ? `(first 20 of ${stats[1].toLocaleString()} rows)` : "";
+  $("preview").innerHTML = "<table>" + rows.map((r, i) =>
+    "<tr>" + r.map(c => i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("") + "</tr>").join("") + "</table>";
+  $("download").style.display = out ? "inline-block" : "none";
+  $("status").textContent = `Cleaned in ${ms} ms, locally.`;
+}
+
+const SAMPLE = [
+  "fname,surname,E-mail,Mobile,company,city,zip,tags",
+  ' Ada ,Lovelace, ADA@Example.COM ,+234 (801) 234-5678,"Analytical, Ltd",Lagos,100001,"vip, webinar"',
+  "Ada,Clone,ada@example.com,+2348012345678,Other Co,Lagos,100001,dupe",
+  "",
+  "Bob,Smith,not-an-email,0044 20 7946 0958,Smith & Co,London,SW1A 1AA,lead",
+  "Cy,Doe,cy@example.com,(555) 010-2030,,Austin,73301,",
+  "Dee,Ray,DEE@example.com,555.010.9999,Ray Media,Austin,73301,webinar"
+].join("\r\n");
+
+$("sample").onclick = () => { $("input").value = SAMPLE; if (e) run(); };
+$("clean").onclick = run;
+$("ghl").onchange = () => { if (e && cleanedText) run(); };
+$("scrub").onchange = () => { if (e && cleanedText) run(); };
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([cleanedText], { type: "text/csv" }));
+  a.download = "cleaned-contacts.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+const drop = $("drop"), file = $("file");
+drop.onclick = () => file.click();
+file.onchange = () => { if (file.files[0]) readFile(file.files[0]); };
+["dragover", "dragenter"].forEach(ev => drop.addEventListener(ev, x => { x.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, x => { x.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", x => { const f = x.dataTransfer.files[0]; if (f) readFile(f); });
+function readFile(f) {
+  f.text().then(t => { $("input").value = t; $("status").textContent = `Loaded ${f.name} (${(f.size / 1024).toFixed(1)} KB) — hit Clean CSV.`; });
+}
+load();
+</script>
+</body>
+</html>
