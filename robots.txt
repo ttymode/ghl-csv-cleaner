@@ -1,5 +1,5 @@
-# TODO Abdullahi: replace https://example.com with the real domain before launch
+# TODO Abdullahi: replace https://ttymode.github.io/ghl-csv-cleaner with the real domain before launch
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://ttymode.github.io/ghl-csv-cleaner/sitemap.xml
